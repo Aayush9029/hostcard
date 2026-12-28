@@ -1,0 +1,17 @@
+[package]
+name = "hostcard"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A compact, on-demand login banner for Linux and macOS"
+repository = "https://github.com/Aayush9029/hostcard"
+exclude = ["assets/", "AGENTS.md"]
+
+[dependencies]
+libc = "0.2.192"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
