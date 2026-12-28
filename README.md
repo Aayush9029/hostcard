@@ -12,7 +12,9 @@ hostcard
 For SSH logins, add this to `~/.zshrc` or `~/.bashrc`.
 
 ```sh
-if [[ $- == *i* && -n ${SSH_TTY:-} && -t 1 ]]; then
+if [[ $- == *i* && -t 0 && -t 1 && -n ${SSH_TTY:-} &&
+      -z ${TMUX:-} && ${HOSTCARD_TTY:-} != "$SSH_TTY" ]]; then
+  export HOSTCARD_TTY="$SSH_TTY"
   hostcard
 fi
 ```
